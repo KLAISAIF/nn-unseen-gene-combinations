@@ -1,7 +1,8 @@
 # Understanding this project — a plain guide
 
-This answers the questions in order: what the data actually is, what "237" means, what
-correlation means, what every graph shows, and what really separates the two datasets.
+A reference for anyone joining the project. It covers what the data actually is, what
+the number 237 refers to, what correlation measures here, what every figure shows, and
+what really separates the two datasets.
 
 ---
 
@@ -75,9 +76,9 @@ Norman is the honest test bed for this question.
 
 ---
 
-## 3. "Why doesn't Yamanaka have the 237 thing?"
+## 3. The Yamanaka equivalent of the 237
 
-**It does.** You already have it. It is just 16 instead of 237.
+Yamanaka has the same thing. It is 16 rather than 237.
 
 The task is: *show the model a cell, and ask it to guess which treatment that cell got.*
 
@@ -103,12 +104,12 @@ This word appears everywhere, so here it is slowly.
 
 ### Step 1 — what is "the real change"?
 
-Take the control cells (no treatment). Average them. You get 2,000 numbers.
+Take the control cells (no treatment) and average them: 2,000 numbers.
 
-Take the cells that received treatment SOKM. Average them. You get another 2,000 numbers.
+Take the cells that received treatment SOKM and average them: another 2,000 numbers.
 
-Subtract. You now have 2,000 numbers saying **how much each gene changed** because of the
-treatment.
+Subtract one from the other. The result is 2,000 numbers saying **how much each gene
+changed** because of the treatment.
 
 ```
 gene Ftl1    went UP   by 14.2
@@ -161,7 +162,7 @@ better.
 - The **dashed line** is the error on data it has never seen. It stops improving early.
 
 When the solid line keeps falling but the dashed line does not, the model is
-**memorising**, not learning. That is what you see.
+**memorising**, not learning. That is what the left panel shows.
 
 **Middle and right panels.** Same idea for the autoencoders. Both lines flatten long
 before the end, which means more training would not have helped much.
@@ -170,11 +171,11 @@ before the end, which means more training would not have helped much.
 
 **Left side.** Five settings of the adversarial loss, from λ = 0 to λ = 5000.
 
-- **Dark bars = batch probe.** This measures how easily you can tell which laboratory
-  batch a cell came from, by looking at the model's internal code. **Lower is better**,
-  because we want the model to forget the laboratory.
-- **Striped bars = age probe.** How well you can still read the age. **Higher is better**,
-  because that is the biology we want to keep.
+- **Dark bars = batch probe.** How easily the laboratory batch can be identified from
+  the model's internal code. **Lower is better**, because the model should forget the
+  laboratory.
+- **Striped bars = age probe.** How much age information survives. **Higher is better**,
+  because that is the biology worth keeping.
 
 The result: λ = 0 (no adversarial loss) has the lowest dark bar. Every other setting is
 worse. **So the extra loss term we added never helped.**
@@ -221,15 +222,16 @@ combination we **compared against**.
 
 If the model understands treatments, the diagonal should be high and everything else low.
 On Norman that is exactly what happens. On Yamanaka the whole row has the same value,
-which means **the model gives nearly the same answer whatever you ask it.**
+which means **the model gives nearly the same answer whatever combination it is asked
+for.**
 
 ---
 
 ## 6. The results from the app, explained
 
-When you tick S, O, K, M and press Predict, you get:
+Ticking S, O, K and M and pressing Predict returns:
 
-| what you see | what it means |
+| field | what it means |
 |---|---|
 | **this model NEVER saw this combination** | SOKM was removed from training. This is a genuine test |
 | **predicted size 37.62** | how big a change the model thinks happens (length of the 2,000-number list) |
@@ -239,8 +241,8 @@ When you tick S, O, K, M and press Predict, you get:
 | **genes the model turns UP** | the genes with the largest predicted increase |
 | **the scatter plot** | one dot per gene. x = real change, y = predicted change. The dashed line is "perfect". Dots near the line are good |
 
-In the scatter plot you can see both facts at once: the cloud leans along the diagonal
-(the pattern is right) but it is flat (the sizes are too small).
+The scatter plot shows both facts at once: the cloud leans along the diagonal (the
+pattern is right) but it is flat (the sizes are too small).
 
 ---
 
@@ -261,17 +263,16 @@ In the scatter plot you can see both facts at once: the cloud leans along the di
 
 ---
 
-## 8. If someone asks you one hard question
+## 8. Why the limit is in the data and not in the model
 
-> *"Your Yamanaka model failed. How do you know it is the data and not your model?"*
+The Yamanaka result is poor, so the obvious question is whether the model is at fault.
+Three independent pieces of evidence say it is not, in order of strength:
 
-Three pieces of evidence, in order of strength:
-
-1. **The same code gets +0.435 on the other dataset.** If the code were wrong, it would
-   fail everywhere.
-2. **The specificity test.** On Yamanaka, asking for the right combination and the wrong
-   combination give the same score (difference 0.007, p = 0.36). The model is not
-   answering the question at all, so there is nothing to tune.
-3. **The error analysis.** The score is explained almost perfectly by how many factors a
-   combination has (rho = 0.97). That is the signature of a dataset with too few distinct
-   treatments, not of a badly built network.
+1. **The same code reaches +0.435 on the other dataset.** A faulty implementation would
+   fail on both.
+2. **The specificity test.** On Yamanaka, asking for the correct combination and asking
+   for a different one give the same score (difference 0.007, p = 0.36). The model is not
+   responding to the treatment input at all, so there is no hyper-parameter to tune.
+3. **The error analysis.** The score is explained almost entirely by how many factors a
+   combination contains (rho = 0.97). That is the signature of a dataset with too few
+   distinct treatments, not of a badly built network.

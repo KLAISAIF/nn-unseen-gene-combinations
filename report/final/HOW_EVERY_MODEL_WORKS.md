@@ -1,14 +1,14 @@
 # How every model works — the full explanation
 
-This is the long version. It explains the words first, then the data pipeline, then every
-model step by step: what we built, what settings we used, what numbers came out, and why
-it worked or failed.
+The long-form technical reference. It defines the terms first, then the data pipeline,
+then every model step by step: what was built, which settings were used, what numbers came
+out, and why each one worked or failed.
 
-Every number here is taken from the saved training logs, not from memory.
+Every number here is taken from the saved training logs.
 
 ---
 
-# Part 1 — The words you need first
+# Part 1 — Terms used in this document
 
 ## Treatment
 
@@ -29,7 +29,7 @@ A **control** cell is a cell that received **no treatment**. It is the "before" 
 
 Controls matter because a gene's raw activity means nothing on its own. What means
 something is the **change**: this gene is higher than it would have been without the
-treatment. You can only measure a change if you have something to compare against.
+treatment. A change can only be measured against a baseline.
 
 In Yamanaka the controls are the cells labelled `NT` (no transgene) — 5,479 of them. In
 Norman there are 4 dedicated control groups, 4,856 cells.
@@ -87,7 +87,7 @@ are smooth, which is the sign that it was a reasonable choice.
 ## Overfitting
 
 **Overfitting** is when a model memorises the training examples instead of learning a
-general rule. You detect it by watching two numbers: the error on data the model trains
+general rule. It is detected by watching two numbers: the error on data the model trains
 on, and the error on data it has never seen. If the first keeps falling while the second
 stops falling, the model is memorising. Part 4 shows exactly this happening.
 
@@ -162,10 +162,10 @@ This is worth being clear about, because it is a common misunderstanding.
 
 **We did not download a trained model.** PCA and logistic regression are **algorithms** —
 recipes. They come from a Python library called **scikit-learn**, which is a toolbox of
-classical machine learning methods. Installing scikit-learn gives you the empty recipe,
+classical machine learning methods. Installing scikit-learn provides the empty recipe,
 not a model.
 
-A model only exists after you **fit** the recipe to your own data. We fitted both on our
+A model only exists once the recipe is **fitted** to data. Both were fitted on our
 Yamanaka cells. The result is ours, trained on our 8,000 training cells, and it is saved
 as `yam_pca_logreg_age.joblib`.
 
@@ -214,8 +214,8 @@ clf = LogisticRegression(max_iter=3000).fit(p.transform(X_train), y_train)
 | max_iter | 3,000 | how long to let the solver work before giving up |
 | loss function | logistic (cross-entropy) | the standard loss for yes/no problems |
 
-**There is no learning rate here, and no epochs.** That is a real difference between a
-classical model and a neural network, and it is worth saying out loud if you are asked.
+**There is no learning rate here, and no epochs.** That is a genuine difference between
+a classical model and a neural network.
 
 ## Result and why it worked
 
@@ -396,8 +396,8 @@ The reason is that the NB loss is **summed over all 2,000 genes**, and then aver
 the cells in a batch. Per gene it is about `5000 / 2000 = 2.5`, which is an ordinary
 value.
 
-**This matters later.** In Part 8 you will see that we had to multiply the adversarial
-loss by 200, precisely because it had to compete with a number of size 5,000.
+**This matters later.** Part 8 shows that the adversarial loss had to be multiplied by
+200, precisely because it had to compete with a number of size 5,000.
 
 ## The KL term
 
@@ -432,7 +432,7 @@ and collapses every cell to the same latent code — the KL term becomes zero an
 has learned nothing. This failure has a name, **posterior collapse**. Fading the penalty
 in gives the model time to learn something useful first.
 
-**You can see the warm-up in our training curves.** The KL value rises early while it is
+**The warm-up is visible in the training curves.** The KL value rises early while it is
 cheap, then settles once the penalty reaches full strength:
 
 | epoch | NB loss | KL | what is happening |
@@ -573,15 +573,13 @@ cell itself, not the treatment. The treatment is a small nudge on top.
 
 # Part 8 — Model 5: The adversarial batch remover
 
-This is the one you asked most about, so here it is slowly.
-
 ## The problem it is trying to solve
 
 Cells were processed in **6 separate sequencing libraries** — six physical batches, run at
 different times with slightly different conditions.
 
-This leaves a fingerprint. You can look at a cell and tell which library it came from,
-just from technical artefacts. That is a nuisance: we want the model to learn **biology**,
+This leaves a fingerprint: a cell's library of origin can be identified from technical
+artefacts alone. That is a nuisance: we want the model to learn **biology**,
 not **which machine run this came from**.
 
 ## How we measure the problem: a "probe"
@@ -730,24 +728,22 @@ That is **0.83 points of age lost for every 1 point of batch removed**.
 The reason is in the data: **each of the 6 libraries contains only one age group.** So
 "library 3" and "Aged" are nearly the same statement. Any method that erases the library
 necessarily erases most of the age signal too. **No algorithm can separate two things that
-are the same thing in your data.**
+are the same thing in the data.**
 
 This is the data audit's confounding problem showing up inside the network — and it is a
 genuine finding, not a bug.
 
-## How to present this failure
+## What this failure establishes
 
-Do not hide it. Say it like this:
-
-> "We added an adversarial loss term that is not in the papers we built on, and we ablated
-> it properly across five strengths. It never helped. We found the real cause — the
-> decoder had no other source of batch information — and the architectural fix moved the
-> probe from 0.88 to 0.45. We also measured why the adversary could never have fully
-> worked: batch and age are confounded in this dataset at a ratio of 0.83 to 1."
+An adversarial loss term that is absent from the papers this work builds on was added and
+then ablated across five strengths. It never helped. The real cause was identified — the
+decoder had no other source of batch information — and the architectural fix moved the
+probe from 0.88 to 0.45. The reason the adversary could never have fully succeeded was
+also measured: batch and age are confounded in this dataset at a ratio of 0.83 to 1.
 
 A gradient-reversal minimax that fails to converge is a common and well-documented
-outcome. An ablation that proves the added term is useless is a **result**, not a failure
-of the project.
+outcome. An ablation showing that an added term is useless is a **result** in its own
+right.
 
 ---
 
@@ -782,8 +778,8 @@ of the project.
 | **5. CVAE + adversarial** | **failed**, 0.8168 | the cause was architectural, not adversarial. And batch and age are confounded 0.83 to 1, so no method could have fully succeeded |
 | **5b. batch-aware decoder** | **worked**, 0.4520 | removed the decoder's *need* for batch information instead of fighting the encoder |
 
-## The one sentence to remember
+## Summary
 
-Four of the five models did what we asked. The fifth failed, we found out exactly why, and
-the explanation turned out to be a property of the dataset rather than a mistake in the
-code — which is the same conclusion the whole project reaches about Yamanaka.
+Four of the five models behaved as intended. The fifth failed; the cause was identified
+precisely, and it turned out to be a property of the dataset rather than a mistake in the
+code — the same conclusion the project as a whole reaches about the Yamanaka data.
