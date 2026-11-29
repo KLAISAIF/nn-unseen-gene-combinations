@@ -1,0 +1,38 @@
+
+==============================================================================
+loading Yamanaka (msc_screen)
+==============================================================================
+<msc_screen: 10021 cells x 2000 genes, cond=factor_flags dim=4>
+[skip] yam_1_pca_logreg_age_random (already in results.json)
+[skip] yam_2_mlp_age_random (already in results.json)
+[skip] yam_2_mlp_age_grouped (already in results.json)
+[skip] yam_2_mlp_combination (already in results.json)
+[skip] yam_3_vae (already in results.json)
+[skip] yam_4_cvae (already in results.json)
+
+==============================================================================
+yam_5_cvae_adversarial
+==============================================================================
+    epoch 66/400  loss 5540.2
+    epoch 132/400  loss 5475.5
+    epoch 198/400  loss 5456.4
+    epoch 264/400  loss 5438.2
+    epoch 330/400  loss 5432.6
+    epoch 396/400  loss 5426.1
+  [saved] model=5_CVAE_adversarial | dataset=yamanaka | task=batch_removal | split=random | metric=batch_probe_balanced_accuracy | value=0.8168 | age_probe=0.8812 | chance=0.1667 | experiment=yam_5_cvae_adversarial | minutes=17.12
+[skip] yam_4_cvae_heldout_combination (already in results.json)
+
+==============================================================================
+ALL DONE
+==============================================================================
+                    experiment              model  dataset                 task                        metric  value  minutes
+   yam_1_pca_logreg_age_random       1_PCA_LogReg yamanaka                  age             balanced_accuracy 0.9772     0.01
+          yam_2_mlp_age_random              2_MLP yamanaka                  age             balanced_accuracy 0.9904     1.46
+         yam_2_mlp_age_grouped              2_MLP yamanaka                  age             balanced_accuracy 0.6552    10.98
+         yam_2_mlp_combination              2_MLP yamanaka  combination_16class             balanced_accuracy 0.1148     1.38
+                     yam_3_vae              3_VAE yamanaka       reconstruction            explained_variance 0.8252    11.87
+                    yam_4_cvae          4_CVAE_NB yamanaka       reconstruction            explained_variance 0.8311    12.12
+yam_4_cvae_heldout_combination          4_CVAE_NB yamanaka held_out_combination          pearson_r_mean_shift 0.0741    12.95
+        yam_5_cvae_adversarial 5_CVAE_adversarial yamanaka        batch_removal batch_probe_balanced_accuracy 0.8168    17.12
+
+results: C:\study\ATDM\project\results\results.csv

@@ -1,0 +1,151 @@
+[
+ {
+  "model": "1_PCA_LogReg",
+  "dataset": "yamanaka",
+  "task": "age",
+  "split": "random",
+  "metric": "balanced_accuracy",
+  "value": 0.9772,
+  "experiment": "yam_1_pca_logreg_age_random",
+  "minutes": 0.01,
+  "timestamp": "2026-11-06 15:29:42"
+ },
+ {
+  "model": "2_MLP",
+  "dataset": "yamanaka",
+  "task": "age",
+  "split": "random",
+  "metric": "balanced_accuracy",
+  "value": 0.9921,
+  "experiment": "yam_2_mlp_age_random",
+  "minutes": 0.15,
+  "timestamp": "2026-11-06 15:29:51"
+ },
+ {
+  "model": "2_MLP",
+  "dataset": "yamanaka",
+  "task": "combination_16class",
+  "split": "random",
+  "metric": "balanced_accuracy",
+  "value": 0.1108,
+  "chance": 0.0625,
+  "experiment": "yam_2_mlp_combination",
+  "minutes": 0.08,
+  "timestamp": "2026-11-06 15:30:27"
+ },
+ {
+  "model": "3_VAE",
+  "dataset": "yamanaka",
+  "task": "reconstruction",
+  "split": "random",
+  "metric": "explained_variance",
+  "value": 0.7267,
+  "experiment": "yam_3_vae",
+  "minutes": 0.68,
+  "timestamp": "2026-11-06 15:31:08"
+ },
+ {
+  "model": "2_MLP",
+  "dataset": "yamanaka",
+  "task": "age",
+  "split": "leave_one_experiment_out",
+  "metric": "balanced_accuracy",
+  "value": 0.6089,
+  "per_experiment": {
+   "holdout_experiment_0": 0.7106,
+   "holdout_experiment_1": 0.5071
+  },
+  "per_library_recall": {
+   "B0_pooled_Aged": 0.2314,
+   "B0_pooled_Young": 0.0753,
+   "B1_arrayed_Aged": 0.841,
+   "B1_arrayed_Aged_CTRL": 0.9802,
+   "B1_arrayed_Young": 0.9666,
+   "B1_arrayed_Young_CTRL": 0.8296
+  },
+  "experiment": "yam_2_mlp_age_grouped",
+  "minutes": 0.64,
+  "timestamp": "2026-11-06 15:33:22"
+ },
+ {
+  "model": "4_CVAE_NB",
+  "dataset": "yamanaka",
+  "task": "reconstruction",
+  "split": "random",
+  "metric": "explained_variance",
+  "value": 0.7407,
+  "batch_probe": 0.8098,
+  "age_probe": 0.9286,
+  "experiment": "yam_4_cvae",
+  "minutes": 0.6,
+  "timestamp": "2026-11-06 15:33:58"
+ },
+ {
+  "model": "1_PCA_LogReg",
+  "dataset": "norman",
+  "task": "perturbation",
+  "split": "random",
+  "metric": "balanced_accuracy",
+  "value": 0.2605,
+  "n_classes": 237,
+  "chance": 0.00422,
+  "experiment": "nor_1_pca_logreg_perturbation",
+  "minutes": 1.22,
+  "timestamp": "2026-11-06 15:36:51"
+ },
+ {
+  "model": "2_MLP",
+  "dataset": "norman",
+  "task": "perturbation",
+  "split": "random",
+  "metric": "balanced_accuracy",
+  "value": 0.3564,
+  "n_classes": 237,
+  "chance": 0.00422,
+  "experiment": "nor_2_mlp_perturbation",
+  "minutes": 0.29,
+  "timestamp": "2026-11-06 15:37:08"
+ },
+ {
+  "model": "4_CVAE_NB",
+  "dataset": "norman",
+  "task": "reconstruction",
+  "split": "random",
+  "metric": "explained_variance",
+  "value": 0.809,
+  "experiment": "nor_4_cvae",
+  "minutes": 1.7,
+  "timestamp": "2026-11-06 15:38:51"
+ },
+ {
+  "model": "4_CVAE_NB",
+  "dataset": "yamanaka",
+  "task": "held_out_combination",
+  "split": "leave_combinations_out",
+  "metric": "pearson_r_mean_shift",
+  "value": -0.1765,
+  "per_combination": {
+   "SOKM": 0.0585,
+   "SOK": 0.0483,
+   "OM": -0.4262,
+   "SK": -0.2739,
+   "M": -0.2893
+  },
+  "experiment": "yam_4_cvae_heldout_combination",
+  "minutes": 0.63,
+  "timestamp": "2026-11-06 15:42:50"
+ },
+ {
+  "model": "5_CVAE_adversarial",
+  "dataset": "yamanaka",
+  "task": "batch_removal",
+  "split": "random",
+  "metric": "batch_probe_balanced_accuracy",
+  "value": 0.7492,
+  "age_probe": 0.8543,
+  "chance": 0.1667,
+  "experiment": "yam_5_cvae_adversarial",
+  "minutes": 0.84,
+  "timestamp": "2026-11-07 01:23:32"
+ }
+]

@@ -1,0 +1,20 @@
+group,setting,metric,direction,value,note
+A. conditioning input,no condition (plain VAE),explained variance,higher is better,0.8252,model 3
+A. conditioning input,treatment given to decoder,explained variance,higher is better,0.8311,model 4
+B. batch one-hot to decoder,off (plain CVAE),batch probe accuracy,LOWER is better,0.8795,chance 0.167
+B. batch one-hot to decoder,on (scVI style),batch probe accuracy,LOWER is better,0.452,chance 0.167
+C. adversarial loss weight,lambda = 0,batch probe accuracy,LOWER is better,0.452,
+C. adversarial loss weight,lambda = 50,batch probe accuracy,LOWER is better,0.7844,
+C. adversarial loss weight,lambda = 200,batch probe accuracy,LOWER is better,0.7881,
+C. adversarial loss weight,lambda = 1000,batch probe accuracy,LOWER is better,0.8302,
+C. adversarial loss weight,lambda = 5000,batch probe accuracy,LOWER is better,0.6377,
+C. adversarial loss weight,lambda = 0,age probe accuracy,higher is better,0.6172,signal that must survive
+C. adversarial loss weight,lambda = 50,age probe accuracy,higher is better,0.8529,signal that must survive
+C. adversarial loss weight,lambda = 200,age probe accuracy,higher is better,0.9146,signal that must survive
+C. adversarial loss weight,lambda = 1000,age probe accuracy,higher is better,0.8737,signal that must survive
+C. adversarial loss weight,lambda = 5000,age probe accuracy,higher is better,0.7402,signal that must survive
+D. condition at inference,correct combination,Pearson r (Norman),higher is better,0.4348,
+D. condition at inference,averaged over training,Pearson r (Norman),higher is better,0.2407,condition-blind control
+D. condition at inference,all zeros (control),Pearson r (Norman),higher is better,0.0389,
+E. depth normalisation,depth-normalised (CP10K),Pearson r (Yamanaka),higher is better,0.0741,
+E. depth normalisation,raw counts,Pearson r (Yamanaka),higher is better,-0.3884,

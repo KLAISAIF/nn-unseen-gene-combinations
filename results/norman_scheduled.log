@@ -1,0 +1,77 @@
+scheduled at Sat Nov  7 03:30:57 GTB 2026  -> will start Norman at Sat Nov  7 05:30:57 GTB 2026
+=== waking up at Sat Nov  7 05:30:57 GTB 2026 ===
+free RAM: 1513 MB
+starting Norman with 45000 cells
+
+==============================================================================
+loading Yamanaka (msc_screen)
+==============================================================================
+<msc_screen: 10021 cells x 2000 genes, cond=factor_flags dim=4>
+[skip] yam_1_pca_logreg_age_random (already in results.json)
+[skip] yam_2_mlp_age_random (already in results.json)
+[skip] yam_2_mlp_age_grouped (already in results.json)
+[skip] yam_2_mlp_combination (already in results.json)
+[skip] yam_3_vae (already in results.json)
+[skip] yam_4_cvae (already in results.json)
+[skip] yam_5_cvae_adversarial (already in results.json)
+[skip] yam_4_cvae_heldout_combination (already in results.json)
+
+==============================================================================
+loading Norman
+==============================================================================
+C:\study\ATDM\project\atdm_lib.py:86: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  keep &= meta["good_coverage"].fillna(False).infer_objects(copy=False).to_numpy().astype(bool)
+<norman: 45000 cells x 2000 genes, cond=gene_multihot dim=105>
+
+==============================================================================
+nor_1_pca_logreg_perturbation
+==============================================================================
+  [saved] model=1_PCA_LogReg | dataset=norman | task=perturbation | split=random | metric=balanced_accuracy | value=0.2487 | n_classes=237 | chance=0.00422 | experiment=nor_1_pca_logreg_perturbation | minutes=0.88
+
+==============================================================================
+nor_2_mlp_perturbation
+==============================================================================
+  [saved] model=2_MLP | dataset=norman | task=perturbation | split=random | metric=balanced_accuracy | value=0.3135 | n_classes=237 | chance=0.00422 | experiment=nor_2_mlp_perturbation | minutes=4.09
+
+==============================================================================
+nor_4_cvae
+==============================================================================
+    epoch 25/150  loss 3236.3
+    epoch 50/150  loss 3236.9
+    epoch 75/150  loss 3229.7
+    epoch 100/150  loss 3225.5
+    epoch 125/150  loss 3222.7
+    epoch 150/150  loss 3221.0
+  [saved] model=4_CVAE_NB | dataset=norman | task=reconstruction | split=random | metric=explained_variance | value=0.87 | experiment=nor_4_cvae | minutes=25.81
+
+==============================================================================
+nor_4_cvae_heldout_combination
+==============================================================================
+    epoch 25/150  loss 3231.8
+    epoch 50/150  loss 3233.8
+    epoch 75/150  loss 3227.3
+    epoch 100/150  loss 3223.7
+    epoch 125/150  loss 3221.6
+    epoch 150/150  loss 3219.3
+  [saved] model=4_CVAE_NB | dataset=norman | task=held_out_combination | split=leave_combinations_out | metric=pearson_r_mean_shift | value=0.4348 | per_combination={'TBX2+TBX3': 0.7665, 'CEBPE+RUNX1T1': 0.5144, 'CNN1+ETS2': 0.3785, 'OSR2+UBASH3B': 0.0273, 'DUSP9+ETS2': -0.026, 'CEBPE+SET': 0.8417, 'ELMSAN1+LHX1': -0.077, 'KLF1+SET': 0.7807, 'IER5L+LYL1': 0.6273, 'ELMSAN1+MAP2K3': 0.515} | experiment=nor_4_cvae_heldout_combination | minutes=29.9
+
+==============================================================================
+ALL DONE
+==============================================================================
+                       experiment                      model  dataset                 task                        metric  value  minutes
+      yam_1_pca_logreg_age_random               1_PCA_LogReg yamanaka                  age             balanced_accuracy 0.9772     0.01
+             yam_2_mlp_age_random                      2_MLP yamanaka                  age             balanced_accuracy 0.9904     1.46
+            yam_2_mlp_age_grouped                      2_MLP yamanaka                  age             balanced_accuracy 0.6552    10.98
+            yam_2_mlp_combination                      2_MLP yamanaka  combination_16class             balanced_accuracy 0.1148     1.38
+                        yam_3_vae                      3_VAE yamanaka       reconstruction            explained_variance 0.8252    11.87
+                       yam_4_cvae                  4_CVAE_NB yamanaka       reconstruction            explained_variance 0.8311    12.12
+   yam_4_cvae_heldout_combination                  4_CVAE_NB yamanaka held_out_combination          pearson_r_mean_shift 0.0741    12.95
+           yam_5_cvae_adversarial         5_CVAE_adversarial yamanaka        batch_removal batch_probe_balanced_accuracy 0.8168    17.12
+yam_5_batch_correction_controlled 5_CVAE_batch_aware_decoder yamanaka        batch_removal batch_probe_balanced_accuracy 0.4520     6.20
+    nor_1_pca_logreg_perturbation               1_PCA_LogReg   norman         perturbation             balanced_accuracy 0.2487     0.88
+           nor_2_mlp_perturbation                      2_MLP   norman         perturbation             balanced_accuracy 0.3135     4.09
+                       nor_4_cvae                  4_CVAE_NB   norman       reconstruction            explained_variance 0.8700    25.81
+   nor_4_cvae_heldout_combination                  4_CVAE_NB   norman held_out_combination          pearson_r_mean_shift 0.4348    29.90
+
+results: C:\study\ATDM\project\results\results.csv
+=== NORMAN FINISHED at Sat Nov  7 06:32:16 GTB 2026 ===

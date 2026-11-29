@@ -1,0 +1,202 @@
+{
+ "per_combination": [
+  {
+   "combination": "TBX2+TBX3",
+   "dataset": "norman",
+   "n_cells": 476,
+   "effect_size": 149.895,
+   "sem": 16.773,
+   "snr": 8.937000274658203,
+   "r": 0.7665
+  },
+  {
+   "combination": "CEBPE+RUNX1T1",
+   "dataset": "norman",
+   "n_cells": 462,
+   "effect_size": 51.569,
+   "sem": 10.933,
+   "snr": 4.7170000076293945,
+   "r": 0.5144
+  },
+  {
+   "combination": "CNN1+ETS2",
+   "dataset": "norman",
+   "n_cells": 372,
+   "effect_size": 47.237,
+   "sem": 12.006,
+   "snr": 3.934000015258789,
+   "r": 0.3785
+  },
+  {
+   "combination": "OSR2+UBASH3B",
+   "dataset": "norman",
+   "n_cells": 333,
+   "effect_size": 47.179,
+   "sem": 14.549,
+   "snr": 3.243000030517578,
+   "r": 0.0273
+  },
+  {
+   "combination": "DUSP9+ETS2",
+   "dataset": "norman",
+   "n_cells": 301,
+   "effect_size": 91.589,
+   "sem": 14.129,
+   "snr": 6.48199987411499,
+   "r": -0.026
+  },
+  {
+   "combination": "CEBPE+SET",
+   "dataset": "norman",
+   "n_cells": 275,
+   "effect_size": 141.406,
+   "sem": 16.507,
+   "snr": 8.565999984741211,
+   "r": 0.8417
+  },
+  {
+   "combination": "ELMSAN1+LHX1",
+   "dataset": "norman",
+   "n_cells": 270,
+   "effect_size": 110.219,
+   "sem": 27.201,
+   "snr": 4.052000045776367,
+   "r": -0.077
+  },
+  {
+   "combination": "KLF1+SET",
+   "dataset": "norman",
+   "n_cells": 258,
+   "effect_size": 109.447,
+   "sem": 12.764,
+   "snr": 8.574999809265137,
+   "r": 0.7807
+  },
+  {
+   "combination": "IER5L+LYL1",
+   "dataset": "norman",
+   "n_cells": 248,
+   "effect_size": 247.172,
+   "sem": 27.298,
+   "snr": 9.055000305175781,
+   "r": 0.6273
+  },
+  {
+   "combination": "ELMSAN1+MAP2K3",
+   "dataset": "norman",
+   "n_cells": 247,
+   "effect_size": 56.478,
+   "sem": 17.111,
+   "snr": 3.3010001182556152,
+   "r": 0.515
+  },
+  {
+   "combination": "SOKM",
+   "dataset": "yamanaka",
+   "n_cells": 198,
+   "effect_size": 207.223,
+   "sem": 40.956,
+   "snr": 5.059999942779541,
+   "r": 0.5363,
+   "n_factors": 4
+  },
+  {
+   "combination": "SOK",
+   "dataset": "yamanaka",
+   "n_cells": 156,
+   "effect_size": 228.048,
+   "sem": 43.72,
+   "snr": 5.216000080108643,
+   "r": 0.3703,
+   "n_factors": 3
+  },
+  {
+   "combination": "OM",
+   "dataset": "yamanaka",
+   "n_cells": 282,
+   "effect_size": 173.26,
+   "sem": 35.763,
+   "snr": 4.84499979019165,
+   "r": -0.1066,
+   "n_factors": 2
+  },
+  {
+   "combination": "SK",
+   "dataset": "yamanaka",
+   "n_cells": 222,
+   "effect_size": 181.5,
+   "sem": 39.676,
+   "snr": 4.574999809265137,
+   "r": -0.076,
+   "n_factors": 2
+  },
+  {
+   "combination": "M",
+   "dataset": "yamanaka",
+   "n_cells": 559,
+   "effect_size": 78.66,
+   "sem": 25.627,
+   "snr": 3.069000005722046,
+   "r": -0.3537,
+   "n_factors": 1
+  }
+ ],
+ "tests": {
+  "norman": {
+   "snr": {
+    "spearman_rho": 0.6,
+    "p": 0.0667,
+    "n": 10
+   },
+   "effect_size": {
+    "spearman_rho": 0.491,
+    "p": 0.1497,
+    "n": 10
+   },
+   "n_cells": {
+    "spearman_rho": -0.139,
+    "p": 0.7009,
+    "n": 10
+   }
+  },
+  "yamanaka": {
+   "snr": {
+    "spearman_rho": 0.8,
+    "p": 0.1041,
+    "n": 5
+   },
+   "effect_size": {
+    "spearman_rho": 0.9,
+    "p": 0.0374,
+    "n": 5
+   },
+   "n_cells": {
+    "spearman_rho": -0.9,
+    "p": 0.0374,
+    "n": 5
+   }
+  },
+  "both": {
+   "snr": {
+    "spearman_rho": 0.646,
+    "p": 0.0092,
+    "n": 15
+   },
+   "effect_size": {
+    "spearman_rho": 0.15,
+    "p": 0.5936,
+    "n": 15
+   },
+   "n_cells": {
+    "spearman_rho": -0.179,
+    "p": 0.5243,
+    "n": 15
+   }
+  },
+  "yamanaka_n_factors": {
+   "spearman_rho": 0.975,
+   "p": 0.0048,
+   "n": 5
+  }
+ }
+}

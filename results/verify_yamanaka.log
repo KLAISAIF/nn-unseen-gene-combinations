@@ -1,0 +1,65 @@
+cells=10021  training=8604  held-out=1417
+[leakage] held-out-combination cells in training set: 0  (PASS)
+  SOKM     198 cells
+  SOK      156 cells
+  OM       282 cells
+  SK       222 cells
+  M        559 cells
+
+training 300 epochs (same seed and settings as the main run)...
+    epoch 50/300  loss 5201.7
+    epoch 100/300  loss 5112.3
+    epoch 150/300  loss 5087.0
+    epoch 200/300  loss 5076.4
+    epoch 250/300  loss 5061.6
+    epoch 300/300  loss 5056.8
+
+control ('NT') cells = 5479
+
+==========================================================================
+TEST 1 - REPRODUCE
+==========================================================================
+  SOKM     +0.5363
+  SOK      +0.3703
+  OM       -0.1066
+  SK       -0.0760
+  M        -0.3537
+
+  mean = +0.0741   reported = +0.0741   diff = 0.0000
+
+==========================================================================
+TEST 2 - SPECIFICITY: predicted (rows) vs TRUE (columns)
+==========================================================================
+ predicted     SOKM      SOK       OM       SK        M
+      SOKM   +0.536   +0.543   +0.199   +0.336   +0.336
+       SOK   +0.360   +0.370   -0.028   +0.123   +0.132
+        OM   +0.246   +0.244   -0.107   +0.010   +0.002
+        SK   +0.085   +0.064   -0.173   -0.076   -0.107
+         M   -0.185   -0.239   -0.311   -0.291   -0.354
+
+  matched    mean +0.0741
+  mismatched mean +0.0673   max +0.5434
+  margin          +0.0067
+  best-match hits: 1/5  (ranks [2, 1, 5, 3, 5])
+  permutation p = 0.3629
+
+==========================================================================
+TEST 3 - CONDITION-BLIND CONTROLS
+==========================================================================
+  'average perturbation' condition  mean r = -0.3582
+  all-zero (control) condition      mean r = -0.4545
+  asking for the RIGHT combination  mean r = +0.0741
+
+  gain from naming the correct combination: +0.4322
+
+==========================================================================
+SIDE BY SIDE WITH NORMAN
+==========================================================================
+                                        Norman   Yamanaka
+matched r                               0.4348     0.0741
+condition-blind baseline                0.2407    -0.3582
+gain from the correct label             0.1941     0.4322
+specificity margin                      0.4215     0.0067
+permutation p                           0.0002     0.3629
+
+wrote results/yamanaka_verification.csv and results/yamanaka_specificity_matrix.csv

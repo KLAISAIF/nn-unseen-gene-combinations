@@ -1,0 +1,88 @@
+
+==============================================================================
+loading Yamanaka (msc_screen)
+==============================================================================
+<msc_screen: 10021 cells x 2000 genes, cond=factor_flags dim=4>
+[skip] yam_1_pca_logreg_age_random (already in results.json)
+[skip] yam_2_mlp_age_random (already in results.json)
+
+==============================================================================
+yam_2_mlp_age_grouped
+==============================================================================
+C:\Users\Klai\AppData\Local\Programs\Python\Python311\Lib\site-packages\sklearn\metrics\_classification.py:2924: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+C:\Users\Klai\AppData\Local\Programs\Python\Python311\Lib\site-packages\sklearn\metrics\_classification.py:2924: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+C:\Users\Klai\AppData\Local\Programs\Python\Python311\Lib\site-packages\sklearn\metrics\_classification.py:2924: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+C:\Users\Klai\AppData\Local\Programs\Python\Python311\Lib\site-packages\sklearn\metrics\_classification.py:2924: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+C:\Users\Klai\AppData\Local\Programs\Python\Python311\Lib\site-packages\sklearn\metrics\_classification.py:2924: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+C:\Users\Klai\AppData\Local\Programs\Python\Python311\Lib\site-packages\sklearn\metrics\_classification.py:2924: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+  [saved] model=2_MLP | dataset=yamanaka | task=age | split=leave_one_experiment_out | metric=balanced_accuracy | value=0.6552 | per_experiment={'holdout_experiment_0': 0.8142, 'holdout_experiment_1': 0.4961} | per_library_recall={'B0_pooled_Aged': 0.1895, 'B0_pooled_Young': 0.0981, 'B1_arrayed_Aged': 0.8219, 'B1_arrayed_Aged_CTRL': 0.9802, 'B1_arrayed_Young': 0.9746, 'B1_arrayed_Young_CTRL': 0.8539} | experiment=yam_2_mlp_age_grouped | minutes=10.98
+
+==============================================================================
+yam_2_mlp_combination
+==============================================================================
+  [saved] model=2_MLP | dataset=yamanaka | task=combination_16class | split=random | metric=balanced_accuracy | value=0.1148 | chance=0.0625 | experiment=yam_2_mlp_combination | minutes=1.38
+
+==============================================================================
+yam_3_vae
+==============================================================================
+    epoch 50/300  loss 5283.7
+    epoch 100/300  loss 5180.6
+    epoch 150/300  loss 5156.1
+    epoch 200/300  loss 5136.8
+    epoch 250/300  loss 5125.0
+    epoch 300/300  loss 5114.9
+  [saved] model=3_VAE | dataset=yamanaka | task=reconstruction | split=random | metric=explained_variance | value=0.8252 | experiment=yam_3_vae | minutes=11.87
+
+==============================================================================
+yam_4_cvae
+==============================================================================
+    epoch 50/300  loss 5284.9
+    epoch 100/300  loss 5180.2
+    epoch 150/300  loss 5152.4
+    epoch 200/300  loss 5134.5
+    epoch 250/300  loss 5121.2
+    epoch 300/300  loss 5112.6
+  [saved] model=4_CVAE_NB | dataset=yamanaka | task=reconstruction | split=random | metric=explained_variance | value=0.8311 | batch_probe=0.8586 | age_probe=0.9649 | experiment=yam_4_cvae | minutes=12.12
+
+==============================================================================
+yam_5_cvae_adversarial
+==============================================================================
+    epoch 66/400  loss 5227.0
+    epoch 132/400  loss 5158.5
+    epoch 198/400  loss 5137.5
+    epoch 264/400  loss 5121.7
+    epoch 330/400  loss 5110.9
+    epoch 396/400  loss 5106.2
+  [saved] model=5_CVAE_adversarial | dataset=yamanaka | task=batch_removal | split=random | metric=batch_probe_balanced_accuracy | value=0.8532 | age_probe=0.9501 | chance=0.1667 | experiment=yam_5_cvae_adversarial | minutes=16.84
+
+==============================================================================
+yam_4_cvae_heldout_combination
+==============================================================================
+    epoch 50/300  loss 5201.7
+    epoch 100/300  loss 5112.3
+    epoch 150/300  loss 5087.0
+    epoch 200/300  loss 5076.4
+    epoch 250/300  loss 5061.6
+    epoch 300/300  loss 5056.8
+  [saved] model=4_CVAE_NB | dataset=yamanaka | task=held_out_combination | split=leave_combinations_out | metric=pearson_r_mean_shift | value=0.0741 | per_combination={'SOKM': 0.5363, 'SOK': 0.3703, 'OM': -0.1066, 'SK': -0.076, 'M': -0.3537} | experiment=yam_4_cvae_heldout_combination | minutes=12.95
+
+==============================================================================
+ALL DONE
+==============================================================================
+                    experiment              model  dataset                 task                        metric  value  minutes
+   yam_1_pca_logreg_age_random       1_PCA_LogReg yamanaka                  age             balanced_accuracy 0.9772     0.01
+          yam_2_mlp_age_random              2_MLP yamanaka                  age             balanced_accuracy 0.9904     1.46
+         yam_2_mlp_age_grouped              2_MLP yamanaka                  age             balanced_accuracy 0.6552    10.98
+         yam_2_mlp_combination              2_MLP yamanaka  combination_16class             balanced_accuracy 0.1148     1.38
+                     yam_3_vae              3_VAE yamanaka       reconstruction            explained_variance 0.8252    11.87
+                    yam_4_cvae          4_CVAE_NB yamanaka       reconstruction            explained_variance 0.8311    12.12
+        yam_5_cvae_adversarial 5_CVAE_adversarial yamanaka        batch_removal batch_probe_balanced_accuracy 0.8532    16.84
+yam_4_cvae_heldout_combination          4_CVAE_NB yamanaka held_out_combination          pearson_r_mean_shift 0.0741    12.95
+
+results: C:\study\ATDM\project\results\results.csv

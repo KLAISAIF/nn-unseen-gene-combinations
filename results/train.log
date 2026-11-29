@@ -1,0 +1,23 @@
+
+==============================================================================
+loading Yamanaka (msc_screen)
+==============================================================================
+<msc_screen: 10021 cells x 2000 genes, cond=factor_flags dim=4>
+
+==============================================================================
+yam_1_pca_logreg_age_random
+==============================================================================
+  [saved] model=1_PCA_LogReg | dataset=yamanaka | task=age | split=random | metric=balanced_accuracy | value=0.9772 | experiment=yam_1_pca_logreg_age_random | minutes=0.01
+
+==============================================================================
+yam_2_mlp_age_random
+==============================================================================
+  [saved] model=2_MLP | dataset=yamanaka | task=age | split=random | metric=balanced_accuracy | value=0.9904 | experiment=yam_2_mlp_age_random | minutes=1.46
+
+==============================================================================
+yam_2_mlp_age_grouped
+==============================================================================
+C:\Users\Klai\AppData\Local\Programs\Python\Python311\Lib\site-packages\sklearn\metrics\_classification.py:2924: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+C:\Users\Klai\AppData\Local\Programs\Python\Python311\Lib\site-packages\sklearn\metrics\_classification.py:2924: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")

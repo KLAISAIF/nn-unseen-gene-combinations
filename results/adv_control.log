@@ -1,0 +1,26 @@
+  epoch 50/150
+  epoch 100/150
+  epoch 150/150
+  [saved] experiment=plain_cvae_no_batch_decoder | adv_weight=-1 | epochs=150 | batch_probe=0.8795 | age_probe=0.9715 | chance_batch=0.1667 | chance_age=0.5 | minutes=6.21
+
+==============================================================================
+CONTROLLED COMPARISON — all at 150 epochs
+==============================================================================
+                 experiment  batch_probe  age_probe
+plain_cvae_no_batch_decoder       0.8795     0.9715
+                    adv_w_0       0.4520     0.6172
+                   adv_w_50       0.7844     0.8529
+                  adv_w_200       0.7881     0.9146
+                 adv_w_1000       0.8302     0.8737
+                 adv_w_5000       0.6377     0.7402
+
+baseline (plain CVAE): batch 0.8795  age 0.9715
+ adv_weight  batch_probe  age_probe  batch_removed  age_lost  age_lost_per_batch_removed
+        0.0       0.4520     0.6172         0.4275    0.3543                        0.83
+       50.0       0.7844     0.8529         0.0951    0.1186                        1.25
+      200.0       0.7881     0.9146         0.0914    0.0569                        0.62
+     1000.0       0.8302     0.8737         0.0493    0.0978                        1.98
+     5000.0       0.6377     0.7402         0.2418    0.2313                        0.96
+
+ratio near 0 -> batch removed cheaply (tuning problem)
+ratio near 1 -> age lost as fast as batch (confounded)

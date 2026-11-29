@@ -1,0 +1,12 @@
+model,dataset,task,split,metric,value,experiment,minutes,timestamp,chance,per_experiment,per_library_recall,batch_probe,age_probe,n_classes,per_combination
+1_PCA_LogReg,yamanaka,age,random,balanced_accuracy,0.9772,yam_1_pca_logreg_age_random,0.01,2026-11-06 15:29:42,,,,,,,
+2_MLP,yamanaka,age,random,balanced_accuracy,0.9921,yam_2_mlp_age_random,0.15,2026-11-06 15:29:51,,,,,,,
+2_MLP,yamanaka,combination_16class,random,balanced_accuracy,0.1108,yam_2_mlp_combination,0.08,2026-11-06 15:30:27,0.0625,,,,,,
+3_VAE,yamanaka,reconstruction,random,explained_variance,0.7267,yam_3_vae,0.68,2026-11-06 15:31:08,,,,,,,
+2_MLP,yamanaka,age,leave_one_experiment_out,balanced_accuracy,0.6089,yam_2_mlp_age_grouped,0.64,2026-11-06 15:33:22,,"{'holdout_experiment_0': 0.7106, 'holdout_experiment_1': 0.5071}","{'B0_pooled_Aged': 0.2314, 'B0_pooled_Young': 0.0753, 'B1_arrayed_Aged': 0.841, 'B1_arrayed_Aged_CTRL': 0.9802, 'B1_arrayed_Young': 0.9666, 'B1_arrayed_Young_CTRL': 0.8296}",,,,
+4_CVAE_NB,yamanaka,reconstruction,random,explained_variance,0.7407,yam_4_cvae,0.6,2026-11-06 15:33:58,,,,0.8098,0.9286,,
+1_PCA_LogReg,norman,perturbation,random,balanced_accuracy,0.2605,nor_1_pca_logreg_perturbation,1.22,2026-11-06 15:36:51,0.00422,,,,,237.0,
+2_MLP,norman,perturbation,random,balanced_accuracy,0.3564,nor_2_mlp_perturbation,0.29,2026-11-06 15:37:08,0.00422,,,,,237.0,
+4_CVAE_NB,norman,reconstruction,random,explained_variance,0.809,nor_4_cvae,1.7,2026-11-06 15:38:51,,,,,,,
+4_CVAE_NB,yamanaka,held_out_combination,leave_combinations_out,pearson_r_mean_shift,-0.1765,yam_4_cvae_heldout_combination,0.63,2026-11-06 15:42:50,,,,,,,"{'SOKM': 0.0585, 'SOK': 0.0483, 'OM': -0.4262, 'SK': -0.2739, 'M': -0.2893}"
+5_CVAE_adversarial,yamanaka,batch_removal,random,batch_probe_balanced_accuracy,0.7492,yam_5_cvae_adversarial,0.84,2026-11-07 01:23:32,0.1667,,,,0.8543,,

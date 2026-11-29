@@ -1,0 +1,154 @@
+[
+ {
+  "group": "A. conditioning input",
+  "setting": "no condition (plain VAE)",
+  "metric": "explained variance",
+  "direction": "higher is better",
+  "value": 0.8252,
+  "note": "model 3"
+ },
+ {
+  "group": "A. conditioning input",
+  "setting": "treatment given to decoder",
+  "metric": "explained variance",
+  "direction": "higher is better",
+  "value": 0.8311,
+  "note": "model 4"
+ },
+ {
+  "group": "B. batch one-hot to decoder",
+  "setting": "off (plain CVAE)",
+  "metric": "batch probe accuracy",
+  "direction": "LOWER is better",
+  "value": 0.8795,
+  "note": "chance 0.167"
+ },
+ {
+  "group": "B. batch one-hot to decoder",
+  "setting": "on (scVI style)",
+  "metric": "batch probe accuracy",
+  "direction": "LOWER is better",
+  "value": 0.452,
+  "note": "chance 0.167"
+ },
+ {
+  "group": "C. adversarial loss weight",
+  "setting": "lambda = 0",
+  "metric": "batch probe accuracy",
+  "direction": "LOWER is better",
+  "value": 0.452,
+  "note": ""
+ },
+ {
+  "group": "C. adversarial loss weight",
+  "setting": "lambda = 50",
+  "metric": "batch probe accuracy",
+  "direction": "LOWER is better",
+  "value": 0.7844,
+  "note": ""
+ },
+ {
+  "group": "C. adversarial loss weight",
+  "setting": "lambda = 200",
+  "metric": "batch probe accuracy",
+  "direction": "LOWER is better",
+  "value": 0.7881,
+  "note": ""
+ },
+ {
+  "group": "C. adversarial loss weight",
+  "setting": "lambda = 1000",
+  "metric": "batch probe accuracy",
+  "direction": "LOWER is better",
+  "value": 0.8302,
+  "note": ""
+ },
+ {
+  "group": "C. adversarial loss weight",
+  "setting": "lambda = 5000",
+  "metric": "batch probe accuracy",
+  "direction": "LOWER is better",
+  "value": 0.6377,
+  "note": ""
+ },
+ {
+  "group": "C. adversarial loss weight",
+  "setting": "lambda = 0",
+  "metric": "age probe accuracy",
+  "direction": "higher is better",
+  "value": 0.6172,
+  "note": "signal that must survive"
+ },
+ {
+  "group": "C. adversarial loss weight",
+  "setting": "lambda = 50",
+  "metric": "age probe accuracy",
+  "direction": "higher is better",
+  "value": 0.8529,
+  "note": "signal that must survive"
+ },
+ {
+  "group": "C. adversarial loss weight",
+  "setting": "lambda = 200",
+  "metric": "age probe accuracy",
+  "direction": "higher is better",
+  "value": 0.9146,
+  "note": "signal that must survive"
+ },
+ {
+  "group": "C. adversarial loss weight",
+  "setting": "lambda = 1000",
+  "metric": "age probe accuracy",
+  "direction": "higher is better",
+  "value": 0.8737,
+  "note": "signal that must survive"
+ },
+ {
+  "group": "C. adversarial loss weight",
+  "setting": "lambda = 5000",
+  "metric": "age probe accuracy",
+  "direction": "higher is better",
+  "value": 0.7402,
+  "note": "signal that must survive"
+ },
+ {
+  "group": "D. condition at inference",
+  "setting": "correct combination",
+  "metric": "Pearson r (Norman)",
+  "direction": "higher is better",
+  "value": 0.4348,
+  "note": ""
+ },
+ {
+  "group": "D. condition at inference",
+  "setting": "averaged over training",
+  "metric": "Pearson r (Norman)",
+  "direction": "higher is better",
+  "value": 0.2407,
+  "note": "condition-blind control"
+ },
+ {
+  "group": "D. condition at inference",
+  "setting": "all zeros (control)",
+  "metric": "Pearson r (Norman)",
+  "direction": "higher is better",
+  "value": 0.0389,
+  "note": ""
+ },
+ {
+  "group": "E. depth normalisation",
+  "setting": "depth-normalised (CP10K)",
+  "metric": "Pearson r (Yamanaka)",
+  "direction": "higher is better",
+  "value": 0.0741,
+  "note": ""
+ },
+ {
+  "group": "E. depth normalisation",
+  "setting": "raw counts",
+  "metric": "Pearson r (Yamanaka)",
+  "direction": "higher is better",
+  "value": -0.3884,
+  "note": ""
+ }
+]

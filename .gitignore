@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Superseded by models/, which stores the same weights plus the architecture and the
+# scaler statistics. Keeping both would add 59 MB of duplicates to the repository.
+# run_all.py and save_all_models.py still write here when you retrain; that is fine.
+checkpoints/
+
+# Raw single-cell data. Several hundred MB, downloaded from GEO - see DATA.md.
+# Never commit this.
+data/
+*.h5ad
+*.mtx
+*.mtx.gz
+
+# Superseded drafts, kept on disk but out of the repository so there is exactly one
+# current set of documents in report/final/. The scripts that build them are committed,
+# so nothing here is lost: make_pdf_report.py and make_pdf_slides.py regenerate the
+# long-form versions, make_submission.py regenerates the submitted ones.
+report/*.pdf
+make_intermediate.py
+
+# Scratch
+*.tmp
+.DS_Thumbs
+Thumbs.db
+
+# Presentation speaking notes - personal, deliberately not shared
+report/final/*presentation_speech*
+results/push.log
+results/app.log
+results/norman_scheduled.log

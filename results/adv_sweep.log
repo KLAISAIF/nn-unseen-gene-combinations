@@ -1,0 +1,53 @@
+libraries=6  chance batch probe=0.167  cells=10021
+
+--- adversarial weight 0.0 ---
+    epoch 50/150
+    epoch 100/150
+    epoch 150/150
+  [saved] experiment=adv_w_0 | adv_weight=0.0 | epochs=150 | batch_probe=0.452 | age_probe=0.6172 | chance_batch=0.1667 | chance_age=0.5 | minutes=6.2
+
+--- adversarial weight 50.0 ---
+    epoch 50/150
+    epoch 100/150
+    epoch 150/150
+  [saved] experiment=adv_w_50 | adv_weight=50.0 | epochs=150 | batch_probe=0.7844 | age_probe=0.8529 | chance_batch=0.1667 | chance_age=0.5 | minutes=6.73
+
+--- adversarial weight 200.0 ---
+    epoch 50/150
+    epoch 100/150
+    epoch 150/150
+  [saved] experiment=adv_w_200 | adv_weight=200.0 | epochs=150 | batch_probe=0.7881 | age_probe=0.9146 | chance_batch=0.1667 | chance_age=0.5 | minutes=6.37
+
+--- adversarial weight 1000.0 ---
+    epoch 50/150
+    epoch 100/150
+    epoch 150/150
+  [saved] experiment=adv_w_1000 | adv_weight=1000.0 | epochs=150 | batch_probe=0.8302 | age_probe=0.8737 | chance_batch=0.1667 | chance_age=0.5 | minutes=6.38
+
+--- adversarial weight 5000.0 ---
+    epoch 50/150
+    epoch 100/150
+    epoch 150/150
+  [saved] experiment=adv_w_5000 | adv_weight=5000.0 | epochs=150 | batch_probe=0.6377 | age_probe=0.7402 | chance_batch=0.1667 | chance_age=0.5 | minutes=6.6
+
+========================================================================
+TRADE-OFF: batch removal vs age retention
+========================================================================
+ adv_weight  batch_probe  age_probe  minutes
+        0.0       0.4520     0.6172     6.20
+       50.0       0.7844     0.8529     6.73
+      200.0       0.7881     0.9146     6.37
+     1000.0       0.8302     0.8737     6.38
+     5000.0       0.6377     0.7402     6.60
+
+ adv_weight  batch_removed  age_lost  age_lost_per_batch_removed
+        0.0         0.0000    0.0000                         NaN
+       50.0        -0.3324   -0.2357                        0.71
+      200.0        -0.3361   -0.2974                        0.88
+     1000.0        -0.3782   -0.2565                        0.68
+     5000.0        -0.1857   -0.1230                        0.66
+
+near 0  -> batch removed cheaply: it was a tuning problem
+near 1  -> age is lost as fast as batch: they are the same information
+
+wrote C:\study\ATDM\project\results\adv_sweep.csv
